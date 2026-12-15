@@ -165,17 +165,8 @@ function cabin(c, x, y) {
   [-47, 47].forEach(dx => {
     const wx = x + dx, wb = y - 17;
     c.fillStyle = '#ffd27a'; c.fillRect(wx - 17, wb - 30, 34, 30);
-    if (dx < 0) {   // someone at the window, head tipped back, waving up at Santa
-      c.save(); c.beginPath(); c.rect(wx - 17, wb - 30, 34, 30); c.clip(); c.translate(wx + 8, wb); c.fillStyle = c.strokeStyle = '#2e2230'; c.lineCap = c.lineJoin = 'round';
-      c.beginPath(); c.moveTo(-7, 1); c.lineTo(-6.6, -7); c.quadraticCurveTo(-6, -11.4, -1.6, -12.4); c.lineTo(2.6, -12.4); c.quadraticCurveTo(7.4, -11, 8, -6.5); c.lineTo(8.4, 1); c.fill();
-      c.lineWidth = 3.6; c.beginPath(); c.moveTo(0.8, -11); c.lineTo(0.4, -15); c.stroke();
-      c.save(); c.translate(0.2, -18.6); c.rotate(0.5);
-      c.beginPath(); c.ellipse(0, 0, 4.3, 4.9, 0, 0, 6.3); c.fill(); c.beginPath(); c.moveTo(-4.1, -0.6); c.quadraticCurveTo(-5.5, 0.4, -5.3, 1.2); c.lineTo(-4.2, 1.6); c.quadraticCurveTo(-4.6, 4, -3.4, 4.8); c.lineTo(-0.6, 4.8); c.fill(); c.restore();
-      c.lineWidth = 2.8; c.beginPath(); c.moveTo(-4.6, -8.6); c.lineTo(-11.6, -10.4); c.lineTo(-15.4, -18.4); c.stroke(); c.beginPath(); c.arc(-15.8, -19.8, 2, 0, 6.3); c.fill();
-      c.restore();
-    }
     c.strokeStyle = '#3a221c'; c.lineWidth = 2.5; c.strokeRect(wx - 17, wb - 30, 34, 30);
-    c.lineWidth = 1.6; c.beginPath(); c.moveTo(wx, wb - 30); c.lineTo(wx, wb); c.moveTo(wx - 17, wb - 15); c.lineTo(wx + 17, wb - 15); c.stroke();
+    c.beginPath(); c.moveTo(wx, wb - 30); c.lineTo(wx, wb); c.moveTo(wx - 17, wb - 15); c.lineTo(wx + 17, wb - 15); c.stroke();
     c.fillStyle = '#f2f7fd'; c.fillRect(wx - 20, wb, 40, 5);
   });
   c.fillStyle = '#7d2430'; c.fillRect(x - 15, y - 50, 30, 54);
