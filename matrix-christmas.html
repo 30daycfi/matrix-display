@@ -512,8 +512,8 @@ function initWords() {
       c.shadowColor = 'rgba(0,0,0,0)'; c.shadowOffsetX = 0; c.globalAlpha = 0.35; write();
       letters.push({ art: cv, mid: at + w / 2 });
     }
-    // starts to dissipate once the last letter is out; short words first ride far enough over to read
-    const turned = Math.max(len + 6, 125) / SPEED;
+    // starts to dissipate about 3 seconds after the last letter is out; short words first ride far enough over to read
+    const turned = Math.max(len + 46, 125) / SPEED;
     return { letters: letters, emit: len / SPEED, turned: turned, cycle: Math.ceil((turned + LIFT + REST) / PUFF) * PUFF };
   });
   loopLen = words.reduce((a, w) => a + w.cycle, 0);
