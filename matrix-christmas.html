@@ -101,6 +101,7 @@
 </svg>
 <canvas id="sock"></canvas>
 <canvas id="smoke"></canvas>
+<canvas id="skater"></canvas>
 <div id="snow"></div>
 <script>
 // Everything is laid out on a 1920 x 1080 stage that scales to cover the screen.
@@ -193,6 +194,64 @@ function rwy(d, side) {
 function quad(c, d0, d1, s0, s1) {
   const a = rwy(d0, s0), b = rwy(d0, s1), e = rwy(d1, s1), f = rwy(d1, s0);
   c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.lineTo(e[0], e[1]); c.lineTo(f[0], f[1]); c.closePath(); c.fill();
+}
+// frozen lake far away: muted, the color of the hill, its near bank tucked behind the snowfield
+const LAKE = { dx: -72, dy: -452 };   // same drawing as the Hisense page, moved to the far hill left of the runway
+function lake(c) {
+  c.save(); c.translate(LAKE.dx, LAKE.dy);
+  const shore = () => { c.beginPath(); c.moveTo(548, 1306); c.bezierCurveTo(552, 1293, 590, 1289, 626, 1290); c.bezierCurveTo(668, 1286, 716, 1290, 730, 1301); c.bezierCurveTo(742, 1312, 712, 1330, 640, 1330); c.bezierCurveTo(574, 1330, 544, 1320, 548, 1306); c.closePath(); };
+  c.save(); c.lineJoin = 'round'; c.strokeStyle = 'rgba(150,180,215,0.28)'; c.lineWidth = 7; shore(); c.stroke();
+  c.fillStyle = vgrad(c, 1288, 1328, '#4a76a8', '#6f97c2'); shore(); c.fill(); c.clip();
+  // a little moonlight on the ice
+  const g = c.createRadialGradient(0, 0, 0, 0, 0, 60); g.addColorStop(0, 'rgba(243,232,196,0.20)'); g.addColorStop(1, 'rgba(243,232,196,0)');
+  c.save(); c.translate(622, 1308); c.scale(1.3, 0.22); c.fillStyle = g; c.fillRect(-60, -60, 120, 120); c.restore();
+  c.strokeStyle = 'rgba(225,238,250,0.20)'; c.lineWidth = 0.9; c.beginPath(); c.ellipse(630, 1308, 44, 7.5, 0, 0.3, 3.4); c.stroke(); c.beginPath(); c.ellipse(636, 1306, 52, 9, 0, 3.5, 5.6); c.stroke(); c.restore();
+  // goal
+  c.save(); c.translate(706, 1309); c.lineCap = c.lineJoin = 'round'; c.fillStyle = 'rgba(200,218,238,0.22)'; c.beginPath(); c.moveTo(-5, 0); c.lineTo(-5, -14); c.lineTo(3, -16.5); c.lineTo(10, -13); c.lineTo(10, -3.5); c.closePath(); c.fill();
+  c.strokeStyle = 'rgba(215,230,246,0.4)'; c.lineWidth = 0.5; for (let k = 0; k < 3; k++) { c.beginPath(); c.moveTo(-5, -10.5 + k * 4); c.lineTo(10, -10.5 + k * 3.2); c.stroke(); c.beginPath(); c.moveTo(-1 + k * 3.6, -14.5); c.lineTo(-1 + k * 3.6, -1.5 - k * 0.8); c.stroke(); }
+  c.strokeStyle = '#8d3d4b'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(-5, 0); c.lineTo(-5, -14); c.lineTo(3, -16.5); c.lineTo(3, -3); c.stroke(); c.restore();
+  c.restore();
+}
+// The hockey player is a small 3D figure: every joint is worked out in 3D and turned with the body,
+// so you see the side, the front and the back as they skate an oval. One lap = 12.5 s.
+const SK = { x: 556, y: 1254, w: 150, h: 78 }, skc = document.getElementById('skater'), skx = skc.getContext('2d');
+function layoutSkater() { skc.width = Math.ceil(SK.w * K); skc.height = Math.ceil(SK.h * K); skc.style.left = ((SK.x + LAKE.dx) * K + OX) + 'px'; skc.style.top = ((SK.y + LAKE.dy) * K + OY) + 'px'; skc.style.width = skc.width + 'px'; skc.style.height = skc.height + 'px'; }
+function drawSkater(s) {
+  const c = skx, TILT = 0.24, U = 0.56, T = 2 * Math.PI;
+  c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, skc.width, skc.height);
+  const u = T * s / 12.5 + 0.25 * Math.sin(2 * T * s / 12.5), X = 40 * Math.cos(u), Y = 26 * Math.sin(u);        // where on the ice
+  const h = Math.atan2(26 * Math.cos(u), -40 * Math.sin(u)), ch = Math.cos(h), sh = Math.sin(h), near = 1 + Y * 0.003;
+  c.setTransform(K, 0, 0, K, (630 + X - SK.x) * K, (1307 + Y * TILT - SK.y) * K); c.scale(U * near, U * near);
+  c.lineCap = c.lineJoin = 'round';
+  // body point: f = forward, r = to the player's right, z = up  ->  screen x, y, depth. The body leans into the turn.
+  const P = (f, r, z) => { r += z * 0.10; const gx = f * ch - r * sh, gy = f * sh + r * ch; return [gx, gy * TILT - z, gy]; };
+  const p = T * s / 1.25, a = Math.max(0, Math.sin(p)), b = Math.max(0, -Math.sin(p)), q = Math.sin(T * s / 0.78125), parts = [];
+  const limb = (col, w, pts, dz) => parts.push({ d: pts.reduce((m, v) => m + v[2], 0) / pts.length + (dz || 0), f: () => { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); pts.forEach((v, i) => i ? c.lineTo(v[0], v[1]) : c.moveTo(v[0], v[1])); c.stroke(); } });
+  // shadow
+  c.fillStyle = 'rgba(38,66,108,0.35)'; c.beginPath(); c.ellipse(0, 0.5, 15, 4, 0, 0, T); c.fill();
+  // legs: one glides under the body, the other pushes back and out, then they swap
+  [[1, a, '#24324f'], [-1, b, '#1c2841']].forEach(([sd, k, col]) => {
+    const fx = 3 - 15 * k, fr = sd * (4 + 8 * k), fz = 2.5 + 2 * k * k;
+    limb(col, 6.4, [P(-3, sd * 3.2, 23), P(5 - 8 * k, sd * (4.4 + 3.4 * k), 13), P(fx, fr, fz + 2)]);
+    limb('#121c30', 4.4, [P(fx - 1.5, fr, fz), P(fx + 4, fr, fz)]); limb('#c3d4e8', 1, [P(fx - 4, fr, fz - 2.6), P(fx + 6, fr, fz - 2.6)]);
+  });
+  // jersey
+  limb('#6f2a38', 13, [P(-2, 0, 24.5), P(1.5, 0, 31), P(5, 0, 37)], 0.5);
+  limb('#6f2a38', 10, [P(5, -4, 38), P(5, 4, 38)], 0.6); limb('#b9a981', 1.6, [P(-3, -6, 24), P(4, -3, 23), P(4, 3, 23), P(-3, 6, 24)], 0.7);
+  // stick, puck, arms
+  const bl = P(27, 5 + 5 * q, 0.8), t0 = P(11, -3, 31), lo = P(16.5, 1 + 1.6 * q, 20.5);
+  limb('#a98a4a', 1.8, [t0, lo, bl, P(31, 1 + 5 * q, 0.8)]);
+  const pk = P(32, 4 + 5.6 * q, 0); parts.push({ d: pk[2], f: () => { c.fillStyle = '#121c30'; c.beginPath(); c.ellipse(pk[0], pk[1], 2.6, 1.3, 0, 0, T); c.fill(); } });
+  limb('#612431', 4.8, [P(5, -6.5, 38), P(7, -8.5, 32), t0]); limb('#612431', 4.8, [P(5, 6.5, 38), P(9, 8, 29), lo]);
+  limb('#121c30', 5, [t0, t0], 0.4); limb('#121c30', 5, [lo, lo], 0.4);
+  // head and knit hat
+  const hd = P(8.5, 0, 48), ft = P(12, 0, 47.4), tp = P(7, 0, 56);
+  parts.push({ d: hd[2] + 1.5, f: () => {
+    c.fillStyle = '#121c30'; c.beginPath(); c.arc(hd[0], hd[1], 5, 0, T); c.fill(); c.beginPath(); c.arc(ft[0], ft[1], 2.6, 0, T); c.fill();
+    c.fillStyle = '#2c5f51'; c.beginPath(); c.arc(hd[0], hd[1] - 1.2, 5.5, Math.PI, 0); c.fill();
+    c.strokeStyle = '#c3d4e8'; c.lineWidth = 1.8; c.beginPath(); c.moveTo(hd[0] - 5, hd[1] - 1.2); c.lineTo(hd[0] + 5, hd[1] - 1.2); c.stroke();
+    c.fillStyle = '#c3d4e8'; c.beginPath(); c.arc(tp[0], tp[1], 1.8, 0, T); c.fill(); } });
+  parts.sort((m, n) => m.d - n.d).forEach(o => o.f());
 }
 function runway(c) {
   c.fillStyle = '#dfeaf7'; quad(c, 0, 1, -1.13, 1.13);
@@ -436,6 +495,7 @@ function drawScene() {
   ridge(c, 815, 26, 0.6, vgrad(c, 780, 960, '#3f6797', '#34598a'));
   for (let x = -10; x < 1940; x += 17 + rnd() * 20) pine(c, x, ridgeY(x, 815, 26, 0.6) + 10, 48 + rnd() * 44, '#24486b', '#5f86b3');
 
+  lake(c);   // far away, by the tree line
   ridge(c, 890, 22, 2.4, vgrad(c, 860, 1010, '#a5c0df', '#6f93bf'));
   const mid = [40, 118, 205, 300, 368, 1785, 1840, 1905];
   mid.forEach(x => pine(c, x + rnd() * 24, ridgeY(x, 890, 22, 2.4) + 14, 125 + rnd() * 60, '#1d4a44', '#b9d0ea'));
@@ -449,7 +509,7 @@ function drawScene() {
   ridge(c, 985, 20, 4.3, vgrad(c, 955, 1080, '#eef5fd', '#a9c4e2'));
   [[70, 400], [212, 255], [1865, 410]].forEach(p =>
     pine(c, p[0], ridgeY(p[0], 985, 20, 4.3) + 34, p[1], '#17492f', '#eaf3fc'));
-  sockPole(c); layoutSock(); drawSock(0);
+  sockPole(c); layoutSock(); drawSock(0); layoutSkater(); drawSkater(0);
 }
 
 // ---- chimney smoke: leans with the wind straight out of the chimney, spelling one instructor name at a time. As soon as a word is
@@ -612,7 +672,7 @@ function tick(t) {
   last = t; step(0, t / 1000);
 }
 function step(dt, s) {
-  drawSock(s); shootingStar(s);
+  drawSock(s); drawSkater(s); shootingStar(s);
   nctx.setTransform(1, 0, 0, 1, 0, 0); nctx.clearRect(0, 0, smoke.width, smoke.height);
   nctx.setTransform(1, 0, 0, 1, -(SMOKE.x * K + OX), -(SMOKE.y * K + OY));
   drawSmoke(s); drawWords(s);
