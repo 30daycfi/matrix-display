@@ -47,14 +47,24 @@
       <g id="sleigh" stroke-linecap="round" stroke-linejoin="round">
         <path fill="none" stroke-width="2.6" d="M4 56 L 100 56 C 116 56, 122 46, 115 38 C 111 34, 105 37, 108 42 M24 56 L 24 47 M84 56 L 84 47"/>
         <path stroke="none" d="M12 47 L 94 47 C 104 47, 111 41, 113 30 C 108 35, 101 38, 90 38 L 36 38 C 26 38, 19 28, 17 12 C 14 7, 7 8, 6 14 C 9 14, 10 17, 9 21 C 6 30, 7 40, 12 47 Z"/>
-        <circle stroke="none" cx="28" cy="23" r="12.5"/><path stroke="none" d="M23 13 L 18 3 C 22 6, 28 6, 34 2 L 32 13 Z"/>
-        <!-- passenger in the back seat: woman pilot (ponytail) with a gold headset -->
-        <g transform="translate(55 40) scale(1.25) translate(-51.5 -40)">
-          <path stroke="none" d="M44.5 40 C 44 30, 45.8 21, 51 21 C 56.2 21, 58 30, 58.5 40 Z"/>
-          <circle stroke="none" cx="51.5" cy="12" r="6"/><path stroke="none" d="M56.8 10.8 L 59.2 13 L 56.8 14 Z M49.4 17 h4.2 v5 h-4.2Z"/>
-          <path stroke="none" d="M47.4 7 C 43 4.6, 38.6 7.6, 37.6 15.6 C 40.4 12.4, 43.6 12.6, 46.6 13.4 Z"/>
-          <g stroke="#CFA243" fill="none" stroke-width="1.3"><path d="M49.6 11.6 C 48.4 7.4, 50.6 5.2, 53.4 5.6"/><path stroke-width=".9" d="M50.4 14 C 52.5 16.6, 55.4 16.6, 57.6 15.2"/></g>
-          <ellipse cx="50" cy="12.6" rx="2.3" ry="3" fill="#CFA243" stroke="none"/><circle cx="57.8" cy="15.1" r="1" fill="#CFA243" stroke="none"/>
+        <!-- Santa's sack, stuffed with airplane parts: main wheel, propeller, tail fin -->
+        <g>
+          <g transform="translate(13.5 8) rotate(-14)"><circle stroke="none" r="6.4"/><circle r="3.5" fill="none" stroke="#F3E2A8" stroke-width="1.1"/><circle stroke="none" r="1.4" fill="#F3E2A8"/></g>
+          <path stroke="#F3E2A8" stroke-width=".7" d="M24.5 12 C 28 9, 30 4, 32.2 -4.4 C 32.8 -6.6, 33.6 -7.4, 35 -7.4 L 39.4 -7.2 C 40 -7, 40 -6.4, 39.8 -5.8 L 36.4 12 Z"/><path fill="none" stroke="#F3E2A8" stroke-width=".8" d="M36.4 -7 L 33 10"/>
+          <g transform="translate(22.5 -.5) rotate(-16)"><path stroke="#F3E2A8" stroke-width=".7" d="M0 0 C 3 -4, 3.1 -10, 1.2 -14.6 C .6 -15.8, -.8 -15.8, -1.2 -14.6 C -2.4 -10, -2.2 -4, 0 0 Z"/><path stroke="#F3E2A8" stroke-width=".7" transform="rotate(180)" d="M0 0 C 3 -4, 3.1 -10, 1.2 -14.6 C .6 -15.8, -.8 -15.8, -1.2 -14.6 C -2.4 -10, -2.2 -4, 0 0 Z"/><path stroke="none" fill="#CFA243" d="M1.9 -12.3 L 1.2 -14.6 C .6 -15.8, -.8 -15.8, -1.2 -14.6 L -1.8 -12.3 Z"/><circle stroke="none" r="3" fill="#CFA243"/><circle stroke="none" r="1.1"/></g>
+          <path stroke="none" d="M14 40 C 9.5 30, 12 18, 18.5 13.5 C 17 11.5, 15.6 10, 15 8 C 19 9.6, 21 8.4, 24 9.6 C 27 8.2, 31 9.8, 36.6 7.6 C 36.2 10, 35 11.8, 33.8 13.5 C 38.6 18, 40.4 30, 39 40 Z"/>
+          <path fill="none" stroke="#CFA243" stroke-width="1.5" d="M18.6 13.6 C 23 15.2, 29.5 15.2, 33.8 13.6"/><path fill="none" stroke="#CFA243" stroke-width="1.1" d="M21 15 C 18.6 17.4, 19 19.6, 20.6 20.6 M21 15 C 22.4 17.6, 23.6 18.6, 23.4 21"/>
+          <!-- little airplane stencilled on the sack -->
+          <g transform="translate(29.5 27) rotate(38)" fill="#F3E2A8" stroke="none"><path d="M0 -7 C 1.1 -6, 1.2 -4, 1.2 -2.4 L 8 .6 L 8 2.4 L 1.1 1.4 L .7 5 L 3 6.6 L 3 7.8 L 0 7.1 L -3 7.8 L -3 6.6 L -.7 5 L -1.1 1.4 L -8 2.4 L -8 .6 L -1.2 -2.4 C -1.2 -4, -1.1 -6, 0 -7 Z"/></g>
+        </g>
+        <!-- co-pilot in the back seat: woman with long hair blowing back, face in profile, gold headset -->
+        <g transform="translate(53.5 39)">
+          <path stroke="none" d="M0 -39.6 C 4 -39.6, 6 -37.2, 6 -34.4 L 6.2 -33.2 L 8.4 -31.2 C 8.4 -30.6, 7.4 -30.5, 6.8 -30.4 L 7.5 -29.6 L 6.7 -29 L 7.2 -28.2 C 7 -27.6, 6.5 -27.5, 6.4 -27 C 6.7 -25.6, 5.6 -24.9, 4.2 -25 C 3 -25.1, 2.2 -25.6, 1.7 -26 L 1.8 -22.4 C 4 -21.4, 5.8 -19.8, 6.4 -17.2 C 7.6 -14.8, 7.6 -12.6, 6.2 -10.8 C 5 -8.4, 4.9 -5, 6 1 L -6.4 1 C -5 -5, -4.6 -8, -5.2 -11 C -6.4 -15.6, -5.8 -20, -2.4 -21.6 L -2.4 -27 C -6 -31, -5 -39.4, 0 -39.6 Z"/>
+          <path stroke="none" d="M5.9 -36 C 5.4 -40, 2.6 -42, -.8 -41.6 C -6.6 -41, -9 -36.4, -8.8 -31 C -8.7 -26.6, -10 -24, -13.6 -22.8 C -11.8 -21.4, -10 -21.2, -8.4 -21.8 C -9.4 -19, -11 -17.6, -12.8 -17 C -9 -14.8, -4.6 -16.6, -3.2 -21 C -2.2 -24.6, -2.2 -28.4, -.6 -31.6 C .8 -34.4, 3.2 -36, 5.9 -36 Z"/>
+          <path fill="none" stroke-width=".7" d="M6 -33.4 L 8 -34.4"/>
+          <path fill="none" stroke="#F3E2A8" stroke-width=".6" d="M-2.6 -18.6 C -3.6 -13, -2.6 -8.6, .4 -5.8 C 2.4 -4.6, 4 -4.4, 5 -4.6"/>
+          <g stroke="#CFA243" fill="none"><path stroke-width="1.3" d="M.2 -32.6 C -1.6 -37, -.4 -41, 2.6 -42"/><path stroke-width=".9" d="M1 -29 C 2.6 -26.4, 6 -26.2, 8.8 -27.6"/></g>
+          <ellipse cx=".6" cy="-31" rx="2.1" ry="2.8" fill="#CFA243" stroke="none"/><circle cx="9" cy="-27.7" r="1" fill="#CFA243" stroke="none"/>
         </g>
         <!-- tail number -->
         <text x="53" y="45.7" font-family="PlateFont" font-weight="700" font-size="8.8" letter-spacing=".4" text-anchor="middle" fill="#F6E7B4" stroke="none">N23DD</text>
@@ -73,21 +83,18 @@
       </g>
       </defs>
   <g transform="translate(226 832) rotate(-9) scale(2.75)" fill="#10223A" stroke="#10223A">
-      <path d="M83 -33.5 L 212 -30" fill="none" stroke-width=".8"/>
+      <path d="M83 -33.5 L 240 -28.5" fill="none" stroke-width=".9"/>
       <use xlink:href="#sleigh" transform="translate(-23 -62) scale(1.05)"/>
-      <use xlink:href="#deer" transform="translate(120 -43) scale(.32)"/><use xlink:href="#deer" transform="translate(144 -43) scale(.32)"/>
-      <use xlink:href="#deer" transform="translate(168 -43) scale(.32)"/><use xlink:href="#deer" transform="translate(192 -43) scale(.32)"/>
-      <use xlink:href="#deer" transform="translate(108 -38) scale(.32)"/><use xlink:href="#deer" transform="translate(132 -38) scale(.32)"/>
-      <use xlink:href="#deer" transform="translate(156 -38) scale(.32)"/><use xlink:href="#deer" transform="translate(180 -38) scale(.32)"/>
-      <use xlink:href="#deer" transform="translate(205 -40) scale(.32)"/>
-      <circle cx="235.3" cy="-34.1" r="1.7" fill="#E8303C" stroke="none"/>
+      <use xlink:href="#deer" transform="translate(114 -53.5) scale(.43)"/><use xlink:href="#deer" transform="translate(144 -53.5) scale(.43)"/><use xlink:href="#deer" transform="translate(174 -53.5) scale(.43)"/><use xlink:href="#deer" transform="translate(204 -53.5) scale(.43)"/>
+      <use xlink:href="#deer" transform="translate(101 -41.5) scale(.43)"/><use xlink:href="#deer" transform="translate(131 -41.5) scale(.43)"/><use xlink:href="#deer" transform="translate(161 -41.5) scale(.43)"/><use xlink:href="#deer" transform="translate(191 -41.5) scale(.43)"/>
+      <use xlink:href="#deer" transform="translate(222 -45.5) scale(.43)"/>
+      <circle cx="262.7" cy="-37.6" r="2.2" fill="#E8303C" stroke="none"/>
     </g>
-  <!-- co-pilot call-out: a puff of snow cloud with the script lettering -->
-  <g transform="translate(262 634) scale(0.6) translate(-261 -628)">
-  <g fill="#86A8D2" transform="translate(2.5 4.5)"><circle cx="22" cy="540" r="30"/><circle cx="40" cy="502" r="32"/><circle cx="84" cy="478" r="36"/><circle cx="138" cy="468" r="38"/><circle cx="190" cy="476" r="35"/><circle cx="234" cy="500" r="32"/><circle cx="256" cy="536" r="30"/><circle cx="222" cy="566" r="28"/><circle cx="174" cy="578" r="29"/><circle cx="122" cy="580" r="30"/><circle cx="72" cy="574" r="29"/><circle cx="140" cy="525" r="62"/><circle cx="84" cy="528" r="46"/><circle cx="200" cy="526" r="46"/><circle cx="246" cy="607" r="8"/><circle cx="261" cy="627" r="5"/></g>
-  <g fill="#fff"><circle cx="22" cy="540" r="30"/><circle cx="40" cy="502" r="32"/><circle cx="84" cy="478" r="36"/><circle cx="138" cy="468" r="38"/><circle cx="190" cy="476" r="35"/><circle cx="234" cy="500" r="32"/><circle cx="256" cy="536" r="30"/><circle cx="222" cy="566" r="28"/><circle cx="174" cy="578" r="29"/><circle cx="122" cy="580" r="30"/><circle cx="72" cy="574" r="29"/><circle cx="140" cy="525" r="62"/><circle cx="84" cy="528" r="46"/><circle cx="200" cy="526" r="46"/><circle cx="246" cy="607" r="8"/><circle cx="261" cy="627" r="5"/></g>
-  <text x="139" y="521" font-family="GreatVibes" font-size="42" word-spacing="4" fill="#10223A" stroke="#10223A" stroke-width="1.1" text-anchor="middle">Pitch for airspeed</text>
-  <text x="139" y="566" font-family="GreatVibes" font-size="42" word-spacing="4" fill="#10223A" stroke="#10223A" stroke-width="1.1" text-anchor="middle">power for altitude</text>
+  <!-- co-pilot call-out: a puff of snow cloud, lettered like the tail numbers -->
+  <g transform="translate(266 620) scale(0.84) translate(-260 -619)">
+  <g fill="#86A8D2" transform="translate(1.5 3)"><ellipse cx="150" cy="539" rx="106" ry="36"/><circle cx="44" cy="548" r="25"/><circle cx="58" cy="522" r="26"/><circle cx="92" cy="506" r="27"/><circle cx="130" cy="499" r="28"/><circle cx="170" cy="499" r="28"/><circle cx="208" cy="506" r="27"/><circle cx="242" cy="522" r="26"/><circle cx="256" cy="548" r="25"/><circle cx="232" cy="566" r="22"/><circle cx="196" cy="574" r="23"/><circle cx="156" cy="578" r="24"/><circle cx="114" cy="576" r="23"/><circle cx="74" cy="568" r="23"/><circle cx="251" cy="602" r="6.5"/><circle cx="260" cy="619" r="4.2"/></g>
+  <g fill="#fff"><ellipse cx="150" cy="539" rx="106" ry="36"/><circle cx="44" cy="548" r="25"/><circle cx="58" cy="522" r="26"/><circle cx="92" cy="506" r="27"/><circle cx="130" cy="499" r="28"/><circle cx="170" cy="499" r="28"/><circle cx="208" cy="506" r="27"/><circle cx="242" cy="522" r="26"/><circle cx="256" cy="548" r="25"/><circle cx="232" cy="566" r="22"/><circle cx="196" cy="574" r="23"/><circle cx="156" cy="578" r="24"/><circle cx="114" cy="576" r="23"/><circle cx="74" cy="568" r="23"/><circle cx="251" cy="602" r="6.5"/><circle cx="260" cy="619" r="4.2"/></g>
+  <g font-family="PlateFont" font-weight="900" font-size="20" fill="#10223A" text-anchor="middle"><text x="150" y="536" textLength="206" lengthAdjust="spacingAndGlyphs">PITCH FOR AIRSPEED</text><text x="150" y="560" textLength="206" lengthAdjust="spacingAndGlyphs" fill="#7d2430">POWER FOR ALTITUDE</text></g>
   </g>
 </svg>
 <canvas id="ground"></canvas>
@@ -408,9 +415,9 @@ function drawScene() {
 // ---- chimney smoke: leans with the wind straight out of the chimney, spelling one instructor name at a time. As soon as a word is
 // all the way out it starts to dissipate: first letter first, spreading and drifting up as it thins.
 // Edit NAMES to change the words. SPEED = stage units per second, LIFT = seconds to dissipate, REST = pause before the
-// next one, TRAIL = how far the plain smoke reaches between words.
+// next one (negative = it starts while the last one is still thinning out), TRAIL = how far the plain smoke reaches between words.
 const NAMES = ["Sarkissian", "De Munck", "O\u2019Connell", "Jbarra", "Wang", "Kang"];   // instructors, shuffled every time through
-const CABIN_X = 1674, CURVE = 210, SPEED = 11, LIFT = 9, REST = 1, TRAIL = 120, FONT = 27, PAD = 16, PUFF = 0.5;
+const CABIN_X = 1674, CURVE = 210, SPEED = 13, LIFT = 7, REST = -4.5, TRAIL = 120, FONT = 27, PAD = 16, PUFF = 0.5;
 const chimney = () => [CABIN_X + 44, ridgeY(CABIN_X, 890, 22, 2.4) + 22 - 133];
 // the curve, walked once: heading eases from straight up to almost level, with no corner anywhere
 const bendPts = (() => { const r = [[0, 0, 0]]; let x = 0, y = 0;
@@ -485,7 +492,9 @@ function drawSmoke(s) {
   nctx.globalAlpha = 1;
 }
 function drawWords(s) {
-  const now = turnAt(s); drawName(words[now[0]], now[1], s);
+  const now = turnAt(s), last = turnAt(s - now[1] - 0.01);
+  drawName(words[last[0]], now[1] + words[last[0]].cycle, s);   // the one still thinning out
+  drawName(words[now[0]], now[1], s);
 }
 function drawName(w, t, s) {
   const q = wordQ;
